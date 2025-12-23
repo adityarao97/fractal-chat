@@ -352,8 +352,8 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
 
 **Aditya Rao**  
 🐙 GitHub: [@adityarao97](https://github.com/adityarao97)  
-🔗 LinkedIn: [Your LinkedIn](#)  
-📧 Email: [Your Email](#)
+🔗 LinkedIn: [linkedin](https://linkedin.com/in/aditya-rao-cali)  
+📧 Email: [email](adi97rao@gmail.com)
 
 ---
 
