@@ -1,0 +1,17 @@
+<svg width="600" height="600" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.15">
+    <circle cx="300" cy="300" r="250" />
+    <circle cx="300" cy="300" r="240" stroke-dasharray="2,2" />
+    <path d="M300 50 V550 M50 300 H550" />
+    <path d="M123.2 123.2 L476.8 476.8 M476.8 123.2 L123.2 476.8" stroke-width="0.2" />
+    <g fill="currentColor" opacity="0.3">
+      <path d="M300 20 L310 60 L300 55 L290 60 Z" />
+      <path d="M300 580 L310 540 L300 545 L290 540 Z" />
+      <path d="M580 300 L540 290 L545 300 L540 310 Z" />
+      <path d="M20 300 L60 290 L55 300 L60 310 Z" />
+    </g>
+    <path d="M100 300 Q 200 250, 300 300 T 500 300" stroke-width="2" stroke-dasharray="10,10" />
+    <text x="315" y="45" font-family="serif" font-size="24" fill="currentColor">N</text>
+    <text x="560" y="325" font-family="serif" font-size="24" fill="currentColor">E</text>
+  </g>
+</svg>

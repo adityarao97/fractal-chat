@@ -1,26 +1,448 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
+@theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius: var(--radius);
+
+  /* Custom Animations */
+  --animate-fade-in: fade-in 0.5s ease-out;
+  --animate-slide-up: slide-up 0.3s ease-out;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* Default Theme (Fractal Dark - Professional Tech) */
+  --background: #020617;
+  /* slate-950 */
+  --foreground: #f1f5f9;
+  /* slate-100 */
+  --card: #0f172a;
+  /* slate-900 */
+  --card-foreground: #f1f5f9;
+  --popover: #0f172a;
+  --popover-foreground: #f1f5f9;
+  --primary: #3b82f6;
+  /* blue-500 */
+  --primary-foreground: #ffffff;
+  --secondary: #1e293b;
+  /* slate-800 */
+  --secondary-foreground: #f1f5f9;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  /* slate-400 */
+  --accent: #1e293b;
+  --accent-foreground: #f1f5f9;
+  --destructive: #7f1d1d;
+  --destructive-foreground: #f1f5f9;
+  --border: #1e293b;
+  /* slate-800 */
+  --input: #1e293b;
+  --ring: #3b82f6;
+  --radius: 0.75rem;
+
+  /* Subtle Grid Pattern */
+  --bg-pattern: radial-gradient(#1e293b 1px, transparent 1px);
+  --bg-pattern-size: 24px 24px;
+  --bg-pattern-opacity: 0.3;
+}
+
+[data-theme='clair-obscure'] {
+  /* Clair Obscure Expedition 33 - Belle Époque Dark Fantasy */
+  --background: #0b0c10;
+  /* Void Black */
+  --foreground: #e3d5c6;
+  /* Antique Parchment */
+  --card: #15171e;
+  /* Deep Charcoal */
+  --card-foreground: #e3d5c6;
+  --popover: #15171e;
+  --popover-foreground: #e3d5c6;
+  --primary: #8a1c1c;
+  /* Blood/Renoir Red */
+  --primary-foreground: #ffe4e1;
+  --secondary: #1f222b;
+  /* Dark Steel */
+  --secondary-foreground: #e3d5c6;
+  --muted: #1a1d26;
+  --muted-foreground: #8b8e96;
+  /* Ash Gray */
+  --accent: #2d1b1b;
+  /* Dark Redish tint */
+  --accent-foreground: #e3d5c6;
+  --destructive: #5a1e1e;
+  --destructive-foreground: #e3d5c6;
+  --border: #3d3434;
+  /* Rusted Iron */
+  --input: #1a1d26;
+  --ring: #8a1c1c;
+  --radius: 0.5rem;
+
+  /* Vector SVG (Infinite Resolution) */
+  --bg-pattern: url('/images/clair_obscur_bg.svg');
+  --bg-pattern-opacity: 0.1;
+}
+
+[data-theme='batman'] {
+  /* Batman - Wayne Tech / Dark Knight */
+  --background: #000000;
+  /* Pure Black */
+  --foreground: #e5e5e5;
+  /* Plated Silver */
+  --card: #09090b;
+  /* Zinc 950 - Tactical Matte */
+  --card-foreground: #e5e5e5;
+  --popover: #09090b;
+  --popover-foreground: #e5e5e5;
+  --primary: #eab308;
+  /* Yellow-500 - Utility Belt Gold */
+  --primary-foreground: #000000;
+  --secondary: #27272a;
+  /* Zinc 800 - Carbon Fiber */
+  --secondary-foreground: #e5e5e5;
+  --muted: #18181b;
+  /* Zinc 900 */
+  --muted-foreground: #71717a;
+  /* Zinc 500 */
+  --accent: #facc15;
+  /* Yellow-400 */
+  --accent-foreground: #000000;
+  --destructive: #7f1d1d;
+  --destructive-foreground: #ffffff;
+  --border: #27272a;
+  /* Zinc 800 */
+  --input: #18181b;
+  --ring: #eab308;
+  --radius: 0.25rem;
+  /* Sharp, Industrial Edges */
+
+  /* Vector SVG (Infinite Resolution) */
+  --bg-pattern: url('/images/batman_bg.svg');
+  --bg-pattern-opacity: 0.15;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Global Background Pattern Element */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: var(--bg-pattern);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: var(--bg-pattern-opacity);
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity 0.5s ease;
+}
+
+/* Procedural "Nano" SVG Backgrounds */
+[data-theme='clair-obscure'] body::before,
+[data-theme='harry-potter'] body::before,
+[data-theme='rdr2'] body::before,
+[data-theme='coding'] body::before,
+[data-theme='one-piece'] body::before,
+[data-theme='bleach'] body::before,
+[data-theme='naruto'] body::before,
+[data-theme='batman'] body::before,
+[data-theme='solo-leveling'] body::before {
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+/* =========================================
+   NEW THEMES
+   ========================================= */
+
+/* 1. Harry Potter (Hogwarts Legacy) */
+[data-theme='harry-potter'] {
+  --background: #1a1510;
+  /* Dark Wood/Stone */
+  --foreground: #d4c5a9;
+  /* Parchment */
+  --card: #2a221b;
+  --card-foreground: #d4c5a9;
+  --popover: #2a221b;
+  --popover-foreground: #d4c5a9;
+  --primary: #ae0001;
+  /* Gryffindor Red */
+  --primary-foreground: #eeba30;
+  /* Gold */
+  --secondary: #eeba30;
+  --secondary-foreground: #1a1510;
+  --muted: #2f2620;
+  --muted-foreground: #8c7d70;
+  --accent: #222f5b;
+  /* Ravenclaw Blue Hint */
+  --accent-foreground: #d4c5a9;
+  --destructive: #5d1616;
+  --destructive-foreground: #d4c5a9;
+  --border: #4a3c31;
+  --input: #2f2620;
+  --ring: #eeba30;
+  --radius: 0.5rem;
+
+  /* Vector SVG (Infinite Resolution) */
+  --bg-pattern: url('/images/harry_potter_bg.svg');
+  --bg-pattern-opacity: 0.1;
+}
+
+/* 2. Red Dead Redemption 2 (Outlaw) */
+[data-theme='rdr2'] {
+  --background: #0d0d0d;
+  --foreground: #cfc2b6;
+  /* Worn Paper */
+  --card: #1f1a17;
+  /* Leather-ish */
+  --card-foreground: #cfc2b6;
+  --popover: #1f1a17;
+  --popover-foreground: #cfc2b6;
+  --primary: #cc0000;
+  /* Rockstar Red */
+  --primary-foreground: #ffffff;
+  --secondary: #4a3c31;
+  /* Brown Leather */
+  --secondary-foreground: #cfc2b6;
+  --muted: #2b2420;
+  --muted-foreground: #8a7e75;
+  --accent: #8b0000;
+  --accent-foreground: #ffffff;
+  --destructive: #5c1818;
+  --destructive-foreground: #cfc2b6;
+  --border: #3d332e;
+  --input: #2b2420;
+  --ring: #cc0000;
+  --radius: 0.25rem;
+
+  /* Vector SVG (Infinite Resolution) */
+  --bg-pattern: url('/images/rdr2_bg.svg');
+  --bg-pattern-opacity: 0.15;
+}
+
+/* 3. Coding (The Matrix / Cyberpunk) */
+[data-theme='coding'] {
+  --background: #000500;
+  /* Very Dark Green/Black */
+  --foreground: #00ff41;
+  /* Terminal Green */
+  --card: #001405;
+  /* Dark Terminal */
+  --card-foreground: #00ff41;
+  --popover: #001405;
+  --popover-foreground: #00ff41;
+  --primary: #008f11;
+  --primary-foreground: #ffffff;
+  --secondary: #0d0208;
+  --secondary-foreground: #00ff41;
+  --muted: #00220a;
+  --muted-foreground: #008f11;
+  --accent: #003b00;
+  --accent-foreground: #00ff41;
+  --destructive: #ff0000;
+  /* System Error */
+  --destructive-foreground: #ffffff;
+  --border: #003300;
+  --input: #001000;
+  --ring: #00ff41;
+  --radius: 0;
+  /* Boxy */
+
+  /* Vector SVG (Infinite Resolution) */
+  --bg-pattern: url('/images/coding_bg.svg');
+  --bg-pattern-opacity: 0.15;
+}
+
+/* 4. One Piece (Grand Line) */
+[data-theme='one-piece'] {
+  --background: #001a33;
+  /* Deep Ocean */
+  --foreground: #f0f8ff;
+  --card: #00264d;
+  --card-foreground: #f0f8ff;
+  --popover: #00264d;
+  --popover-foreground: #f0f8ff;
+  --primary: #ffcc00;
+  /* Straw Hat Yellow */
+  --primary-foreground: #000000;
+  --secondary: #cc0000;
+  /* Luffy Red */
+  --secondary-foreground: #ffffff;
+  --muted: #003366;
+  --muted-foreground: #6699cc;
+  --accent: #00aaff;
+  /* Aqua Laguna */
+  --accent-foreground: #000000;
+  --destructive: #ff4d4d;
+  --destructive-foreground: #ffffff;
+  --border: #004080;
+  --input: #003366;
+  --ring: #ffcc00;
+  --radius: 1rem;
+  /* Rounded/Friendly */
+
+  /* Vector SVG (Infinite Resolution) */
+  --bg-pattern: url('/images/one_piece_bg.svg');
+  --bg-pattern-opacity: 0.15;
+}
+
+/* 5. Bleach (Soul Society) */
+[data-theme='bleach'] {
+  --background: #050505;
+  --foreground: #ffffff;
+  --card: #0a0a0a;
+  --card-foreground: #ffffff;
+  --popover: #0a0a0a;
+  --popover-foreground: #ffffff;
+  --primary: #00bfff;
+  /* Getsuga Tenshou Blue */
+  --primary-foreground: #000000;
+  --secondary: #000000;
+  --secondary-foreground: #ffffff;
+  --muted: #1c1c1c;
+  --muted-foreground: #808080;
+  --accent: #ff4500;
+  /* Hollow Mask Details */
+  --accent-foreground: #ffffff;
+  --destructive: #8b0000;
+  --destructive-foreground: #ffffff;
+  --border: #333333;
+  --input: #111111;
+  --ring: #00bfff;
+  --radius: 0;
+
+  /* Vector SVG (Infinite Resolution) */
+  --bg-pattern: url('/images/bleach_bg.svg');
+  --bg-pattern-opacity: 0.15;
+}
+
+/* 6. Naruto (Will of Fire) */
+[data-theme='naruto'] {
+  --background: #1a0f00;
+  /* Dark Orange/Black tint */
+  --foreground: #fff5e6;
+  --card: #261a0d;
+  --card-foreground: #fff5e6;
+  --popover: #261a0d;
+  --popover-foreground: #fff5e6;
+  --primary: #ff6600;
+  /* Naruto Orange */
+  --primary-foreground: #000000;
+  --secondary: #000000;
+  --secondary-foreground: #ff6600;
+  --muted: #3d2914;
+  --muted-foreground: #a6917c;
+  --accent: #008000;
+  /* Leaf Green */
+  --accent-foreground: #ffffff;
+  --destructive: #cc2900;
+  --destructive-foreground: #ffffff;
+  --border: #4d3319;
+  --input: #261a0d;
+  --ring: #ff6600;
+  --radius: 0.5rem;
+
+  /* Vector SVG (Infinite Resolution) */
+  --bg-pattern: url('/images/naruto_bg.svg');
+  --bg-pattern-opacity: 0.1;
+}
+
+/* 7. Solo Leveling (Monarch of Shadows) */
+[data-theme='solo-leveling'] {
+  --background: #020205;
+  /* Void Purple/Black */
+  --foreground: #e0e0ff;
+  /* Glowing Blue/White */
+  --card: #0a0a14;
+  --card-foreground: #e0e0ff;
+  --popover: #0a0a14;
+  --popover-foreground: #e0e0ff;
+  --primary: #5865F2;
+  /* System Blue / Sung Jin-Woo Eye */
+  --primary-foreground: #ffffff;
+  --secondary: #1a1a2e;
+  /* Shadow Army */
+  --secondary-foreground: #a3a3c2;
+  --muted: #121224;
+  --muted-foreground: #6b6b8f;
+  --accent: #9333ea;
+  /* Purple necrotic energy */
+  --accent-foreground: #ffffff;
+  --destructive: #b91c1c;
+  /* Red text box */
+  --destructive-foreground: #ffffff;
+  --border: #1f1f38;
+  --input: #0e0e1a;
+  --ring: #5865F2;
+  --radius: 0.25rem;
+
+  /* Vector SVG (Infinite Resolution) */
+  --bg-pattern: url('/images/solo_leveling_bg.svg');
+  --bg-pattern-opacity: 0.15;
+}
+
+/* Personal AI-Generated Theme (Placeholder - dynamically injected) */
+[data-theme='aditya'],
+[data-theme='personal'] {
+  --background: #0a0a0f;
+  --foreground: #e8e8f0;
+  --card: #15151f;
+  --card-foreground: #e8e8f0;
+  --popover: #15151f;
+  --popover-foreground: #e8e8f0;
+  --primary: #6366f1;
+  --primary-foreground: #ffffff;
+  --secondary: #1e1e2e;
+  --secondary-foreground: #a8a8c0;
+  --muted: #1a1a28;
+  --muted-foreground: #6b6b8f;
+  --accent: #8b5cf6;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #2a2a3f;
+  --input: #15151f;
+  --ring: #6366f1;
+  --radius: 0.5rem;
+
+  --bg-pattern: radial-gradient(circle at 50% 50%, #6366f122 0%, transparent 60%);
+  --bg-pattern-opacity: 0.15;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
 }
